@@ -113,6 +113,9 @@ function sashian_body_class( $classes ) {
 	if ( is_front_page() ) {
 		$classes[] = 'sashian-home';
 	}
+	if ( 'muertos' === get_query_var( 'sashian_page' ) ) {
+		$classes[] = 'sashian-landing';
+	}
 	return $classes;
 }
 add_filter( 'body_class', 'sashian_body_class' );
@@ -132,6 +135,15 @@ function sashian_enqueue_styles() {
 		wp_enqueue_style(
 			'sashian-home',
 			sashian_theme_file_uri( 'assets/home.css' ),
+			array( 'sashian-catalog' ),
+			wp_get_theme()->get( 'Version' )
+		);
+	}
+
+	if ( 'muertos' === get_query_var( 'sashian_page' ) ) {
+		wp_enqueue_style(
+			'sashian-dia-de-muertos',
+			sashian_theme_file_uri( 'assets/dia-de-muertos.css' ),
 			array( 'sashian-catalog' ),
 			wp_get_theme()->get( 'Version' )
 		);
@@ -215,6 +227,10 @@ function sashian_catalog_categories() {
 
 	echo '<a class="sashian-cats__link" href="' . esc_url( home_url( '/flores-a-domicilio-oaxaca/' ) ) . '">';
 	echo esc_html__( 'Domicilio', 'sashian' );
+	echo '</a>';
+
+	echo '<a class="sashian-cats__link" href="' . esc_url( home_url( '/flores-dia-de-muertos-oaxaca/' ) ) . '">';
+	echo esc_html__( 'Día de Muertos', 'sashian' );
 	echo '</a>';
 
 	echo '</nav>';
@@ -368,12 +384,38 @@ function sashian_title_is_plain( $title, $name ) {
 }
 
 /**
+ * El Buen Fin 2026 corre del 13 al 17 de noviembre, hora de la Ciudad de México.
+ */
+function sashian_buen_fin_is_live() {
+	try {
+		$zone = new DateTimeZone( 'America/Mexico_City' );
+	} catch ( Exception $exception ) {
+		unset( $exception );
+		return false;
+	}
+
+	$now   = new DateTimeImmutable( 'now', $zone );
+	$start = new DateTimeImmutable( '2026-11-13 00:00:00', $zone );
+	$end   = new DateTimeImmutable( '2026-11-18 00:00:00', $zone );
+
+	return $now >= $start && $now < $end;
+}
+
+/**
  * @param string $title Title de Rank Math.
  * @return string
  */
 function sashian_document_title( $title ) {
+	if ( is_front_page() && sashian_buen_fin_is_live() ) {
+		return 'El Buen Fin: hasta 25% en ramos | Florería Sashian';
+	}
+
 	if ( 'delivery' === get_query_var( 'sashian_page' ) ) {
 		return 'Flores a domicilio en Oaxaca | Florería Sashian';
+	}
+
+	if ( 'muertos' === get_query_var( 'sashian_page' ) ) {
+		return 'Flores para Día de Muertos en Oaxaca | Florería Sashian';
 	}
 
 	if ( function_exists( 'is_shop' ) && is_shop() && sashian_title_is_plain( $title, 'Tienda' ) ) {
@@ -407,8 +449,16 @@ add_filter( 'rank_math/frontend/title', 'sashian_document_title' );
  * @return string
  */
 function sashian_document_description( $description ) {
+	if ( is_front_page() && sashian_buen_fin_is_live() ) {
+		return 'Del 13 al 17 de noviembre, hasta 25% de descuento en ramos seleccionados. Flores a domicilio en Oaxaca de Juárez con Florería Sashian.';
+	}
+
 	if ( 'delivery' === get_query_var( 'sashian_page' ) ) {
 		return 'Envío de ramos y arreglos a domicilio en Oaxaca de Juárez y la zona metropolitana. Lunes a sábado de 9:00 a 19:00, domingos de 10:00 a 15:00.';
+	}
+
+	if ( 'muertos' === get_query_var( 'sashian_page' ) ) {
+		return 'Coronas y ramos de cempasúchil para ofrenda en Oaxaca de Juárez y la zona metropolitana. El pedido se confirma por WhatsApp.';
 	}
 
 	if ( function_exists( 'is_product_category' ) && is_product_category() ) {
@@ -430,7 +480,7 @@ add_filter( 'rank_math/frontend/description', 'sashian_document_description' );
  * @return array<string,string>
  */
 function sashian_document_robots( $robots ) {
-	if ( 'delivery' !== get_query_var( 'sashian_page' ) ) {
+	if ( ! in_array( get_query_var( 'sashian_page' ), array( 'delivery', 'muertos' ), true ) ) {
 		return $robots;
 	}
 
@@ -450,6 +500,11 @@ function sashian_document_canonical( $canonical ) {
 	if ( 'delivery' === get_query_var( 'sashian_page' ) ) {
 		return home_url( '/flores-a-domicilio-oaxaca/' );
 	}
+
+	if ( 'muertos' === get_query_var( 'sashian_page' ) ) {
+		return home_url( '/flores-dia-de-muertos-oaxaca/' );
+	}
+
 	return $canonical;
 }
 add_filter( 'rank_math/frontend/canonical', 'sashian_document_canonical' );
@@ -587,7 +642,12 @@ function sashian_category_lead() {
 		return;
 	}
 
-	echo '<p class="sashian-cat-lead">' . esc_html( $seo['lead'] ) . '</p>';
+	$lead = $seo['lead'];
+	if ( 'ramos' === $term->slug && sashian_buen_fin_is_live() ) {
+		$lead = 'El Buen Fin, del 13 al 17 de noviembre: hasta 25% de descuento en ramos seleccionados. ' . $lead;
+	}
+
+	echo '<p class="sashian-cat-lead">' . esc_html( $lead ) . '</p>';
 }
 add_action( 'woocommerce_before_shop_loop', 'sashian_category_lead', 6 );
 
@@ -683,6 +743,7 @@ add_filter( 'the_content', 'sashian_demote_section_h1', 12 );
  */
 function sashian_register_delivery_page() {
 	add_rewrite_rule( '^flores-a-domicilio-oaxaca/?$', 'index.php?sashian_page=delivery', 'top' );
+	add_rewrite_rule( '^flores-dia-de-muertos-oaxaca/?$', 'index.php?sashian_page=muertos', 'top' );
 }
 add_action( 'init', 'sashian_register_delivery_page' );
 
@@ -697,11 +758,11 @@ function sashian_delivery_query_var( $vars ) {
 add_filter( 'query_vars', 'sashian_delivery_query_var' );
 
 function sashian_flush_delivery_rewrite() {
-	if ( '1' === get_option( 'sashian_delivery_rewrite' ) ) {
+	if ( '2' === get_option( 'sashian_delivery_rewrite' ) ) {
 		return;
 	}
 	flush_rewrite_rules( false );
-	update_option( 'sashian_delivery_rewrite', '1', false );
+	update_option( 'sashian_delivery_rewrite', '2', false );
 }
 add_action( 'init', 'sashian_flush_delivery_rewrite', 99 );
 
@@ -711,7 +772,7 @@ add_action( 'init', 'sashian_flush_delivery_rewrite', 99 );
  * @return bool
  */
 function sashian_delivery_not_404( $preempt, $wp_query ) {
-	if ( 'delivery' !== get_query_var( 'sashian_page' ) ) {
+	if ( ! in_array( get_query_var( 'sashian_page' ), array( 'delivery', 'muertos' ), true ) ) {
 		return $preempt;
 	}
 
@@ -726,11 +787,36 @@ add_filter( 'pre_handle_404', 'sashian_delivery_not_404', 10, 2 );
  * @return string
  */
 function sashian_delivery_template( $template ) {
-	if ( 'delivery' !== get_query_var( 'sashian_page' ) ) {
+	$files = array(
+		'delivery' => 'delivery.php',
+		'muertos'  => 'dia-de-muertos.php',
+	);
+	$page  = get_query_var( 'sashian_page' );
+	if ( ! isset( $files[ $page ] ) ) {
 		return $template;
 	}
 
-	$custom = sashian_theme_file_path( 'delivery.php' );
+	$custom = sashian_theme_file_path( $files[ $page ] );
 	return file_exists( $custom ) ? $custom : $template;
 }
+
+/**
+ * Las páginas virtuales no son posts. Rank Math pega este texto dentro del sitemap de páginas.
+ *
+ * @param string $content XML extra que ya hubiera.
+ * @return string
+ */
+function sashian_sitemap_virtual_pages( $content ) {
+	$extra = '';
+	foreach ( array( '/flores-a-domicilio-oaxaca/', '/flores-dia-de-muertos-oaxaca/' ) as $path ) {
+		$url = home_url( $path );
+		if ( is_string( $content ) && false !== strpos( $content, $url ) ) {
+			continue;
+		}
+		$extra .= "\t<url>\n\t\t<loc>" . esc_url( $url ) . "</loc>\n\t</url>\n";
+	}
+
+	return $content . $extra;
+}
+add_filter( 'rank_math/sitemap/page_content', 'sashian_sitemap_virtual_pages' );
 add_filter( 'template_include', 'sashian_delivery_template' );

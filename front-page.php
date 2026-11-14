@@ -35,10 +35,27 @@ $favorites        = sashian_home_favorite_products();
 			decoding="async"
 		>
 		<div class="sashian-hero__copy">
-			<h1>Regala flores que acarician el <span>alma</span></h1>
-			<p>Ramos y flores a domicilio en Oaxaca de Juárez.</p>
-			<a class="sashian-home-button" href="<?php echo esc_url( home_url( '/tienda/' ) ); ?>">Ver la tienda</a>
-			<a class="sashian-home-textlink" href="<?php echo esc_url( $whatsapp ); ?>">Pedir por WhatsApp</a>
+			<?php if ( sashian_buen_fin_is_live() ) : ?>
+				<?php
+				$ramos     = get_term_by( 'slug', 'ramos', 'product_cat' );
+				$ramos_url = ( $ramos && ! is_wp_error( $ramos ) ) ? get_term_link( $ramos ) : home_url( '/categoria-producto/ramos/' );
+				if ( is_wp_error( $ramos_url ) ) {
+					$ramos_url = home_url( '/tienda/' );
+				}
+				$buen_fin_message = 'Hola, vi El Buen Fin. ¿Qué ramos tienen hasta 25% de descuento?';
+				$buen_fin_whatsapp = 'https://wa.me/529516480419?text=' . rawurlencode( $buen_fin_message );
+				?>
+				<p class="sashian-hero__kicker">El Buen Fin</p>
+				<h1>Hasta <span>25%</span> en ramos seleccionados</h1>
+				<p>Del 13 al 17 de noviembre hay hasta 25% de descuento en ramos seleccionados. Ramos y flores a domicilio en Oaxaca de Juárez.</p>
+				<a class="sashian-home-button" href="<?php echo esc_url( $ramos_url ); ?>">Ver ramos</a>
+				<a class="sashian-home-textlink" href="<?php echo esc_url( $buen_fin_whatsapp ); ?>">Preguntar por WhatsApp</a>
+			<?php else : ?>
+				<h1>Regala flores que acarician el <span>alma</span></h1>
+				<p>Ramos y flores a domicilio en Oaxaca de Juárez.</p>
+				<a class="sashian-home-button" href="<?php echo esc_url( home_url( '/tienda/' ) ); ?>">Ver la tienda</a>
+				<a class="sashian-home-textlink" href="<?php echo esc_url( $whatsapp ); ?>">Pedir por WhatsApp</a>
+			<?php endif; ?>
 		</div>
 	</section>
 

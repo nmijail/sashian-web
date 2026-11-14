@@ -23,6 +23,7 @@ $whatsapp = 'https://wa.me/529516480419?text=' . rawurlencode( $message );
 	<p>Escríbenos por WhatsApp y te confirmamos disponibilidad y envío antes de preparar el ramo.</p>
 	<p><a href="<?php echo esc_url( $whatsapp ); ?>">Pedir por WhatsApp</a></p>
 	<p><a href="<?php echo esc_url( home_url( '/tienda/' ) ); ?>">Ver la tienda</a></p>
+	<p>Para ofrenda, mira las <a href="<?php echo esc_url( home_url( '/flores-dia-de-muertos-oaxaca/' ) ); ?>">flores de Día de Muertos</a>.</p>
 </main>
 <?php
 get_footer();

@@ -1,0 +1,205 @@
+/**
+ * Landing de Día de Muertos, según la pantalla móvil de Stitch.
+ * Columna, texto a la izquierda, fotos reales una bajo la otra.
+ */
+
+body.sashian-landing .mkdf-content,
+body.sashian-landing .mkdf-content-inner,
+body.sashian-landing .mkdf-container,
+body.sashian-landing .mkdf-container-inner,
+body.sashian-landing .mkdf-full-width-inner {
+	background: #f6f0e6;
+}
+
+body.sashian-landing .mkdf-title-holder,
+body.sashian-landing .mkdf-title-wrapper,
+body.sashian-landing .qlwapp,
+body.sashian-landing .qlwapp__container {
+	display: none !important;
+}
+
+body.sashian-landing .mkdf-container,
+body.sashian-landing .mkdf-container-inner,
+body.sashian-landing .mkdf-full-width-inner {
+	width: 100% !important;
+	max-width: none !important;
+	padding: 0 !important;
+}
+
+body.sashian-landing .mkdf-content {
+	padding-top: 0 !important;
+}
+
+.sashian-landing {
+	box-sizing: border-box;
+	max-width: 640px;
+	margin: 0 auto;
+	color: #241820;
+	background: #f6f0e6;
+	font-family: Montserrat, sans-serif;
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+.sashian-landing__intro,
+.sashian-landing__section,
+.sashian-landing__offer {
+	box-sizing: border-box;
+	padding: 32px 24px;
+	text-align: left;
+}
+
+.sashian-landing__intro {
+	padding-bottom: 8px;
+}
+
+.sashian-landing__section {
+	padding-top: 8px;
+	padding-bottom: 8px;
+}
+
+.sashian-landing__kicker {
+	display: block;
+	margin: 0 0 12px;
+	color: #7a3208;
+	font-family: Montserrat, sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.sashian-landing h1,
+.sashian-landing h2 {
+	margin: 0 0 12px;
+	color: #3b1e3a;
+	font-family: "Playfair Display", Georgia, serif;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.sashian-landing h1 {
+	margin-bottom: 16px;
+	font-size: 28px;
+}
+
+.sashian-landing h2 {
+	font-size: 22px;
+}
+
+.sashian-landing p,
+.sashian-landing__text-link {
+	font-family: Montserrat, sans-serif;
+	font-size: 15px;
+	line-height: 1.55;
+}
+
+.sashian-landing__intro p,
+.sashian-landing__section p {
+	margin: 0 0 14px;
+	color: #241820;
+}
+
+.sashian-landing a {
+	color: #3b1e3a;
+	font-weight: 600;
+	text-underline-offset: 3px;
+}
+
+.sashian-landing__button {
+	display: block;
+	width: 100%;
+	margin-top: 22px;
+	padding: 14px 20px;
+	background: #3b1e3a;
+	color: #f6f0e6;
+	font-family: Montserrat, sans-serif;
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	border-radius: 0;
+}
+
+.sashian-landing__text-link {
+	display: inline-block;
+	margin-top: 16px;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.sashian-landing__button:focus-visible,
+.sashian-landing a:focus-visible {
+	outline: 2px solid #7a3208;
+	outline-offset: 3px;
+}
+
+.sashian-landing__picado {
+	height: 20px;
+	margin: 8px 0;
+	pointer-events: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23E36A12' d='M0 0h20L10 18z'/%3E%3C/svg%3E");
+	background-repeat: repeat-x;
+	background-size: 20px 20px;
+	background-position: center top;
+}
+
+.sashian-landing__pieces {
+	display: flex;
+	flex-direction: column;
+	gap: 28px;
+	margin: 24px 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.sashian-landing__pieces img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	object-position: center;
+	background: #f6f0e6;
+}
+
+.sashian-landing__pieces h3 {
+	margin: 8px 0 0;
+	color: #241820;
+	font-family: Montserrat, sans-serif;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.sashian-landing__info {
+	margin-top: 20px;
+	padding-top: 24px;
+	border-top: 1px solid #e6dcd0;
+}
+
+.sashian-landing__offer {
+	margin-top: 28px;
+	padding: 40px 24px;
+	background: #3b1e3a;
+}
+
+.sashian-landing__offer h2 {
+	margin-bottom: 24px;
+	color: #f6f0e6;
+	font-size: 24px;
+	line-height: 1.3;
+}
+
+.sashian-landing__offer .sashian-landing__button {
+	margin-top: 0;
+	background: #e36a12;
+	color: #241820;
+	font-size: 15px;
+	font-weight: 700;
+}
