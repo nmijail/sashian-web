@@ -44,8 +44,15 @@ $favorites        = sashian_home_favorite_products();
 				}
 				$buen_fin_message = 'Hola, vi El Buen Fin. ¿Qué ramos tienen hasta 25% de descuento?';
 				$buen_fin_whatsapp = 'https://wa.me/529516480419?text=' . rawurlencode( $buen_fin_message );
+				$buen_fin_logo     = get_stylesheet_directory_uri() . '/assets/buen-fin-2026.jpg';
 				?>
-				<p class="sashian-hero__kicker">El Buen Fin</p>
+				<img
+					class="sashian-hero__mark"
+					src="<?php echo esc_url( $buen_fin_logo ); ?>"
+					width="1024"
+					height="428"
+					alt="El Buen Fin 2026. MiPyMEs. Del 13 al 17 de noviembre."
+				>
 				<h1>Hasta <span>25%</span> en ramos seleccionados</h1>
 				<p>Del 13 al 17 de noviembre hay hasta 25% de descuento en ramos seleccionados. Ramos y flores a domicilio en Oaxaca de Juárez.</p>
 				<a class="sashian-home-button" href="<?php echo esc_url( $ramos_url ); ?>">Ver ramos</a>

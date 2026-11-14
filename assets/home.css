@@ -76,14 +76,11 @@ body.sashian-home .mkdf-content {
 	font-weight: 500;
 }
 
-.sashian-hero__kicker {
-	margin: 0 0 12px;
-	color: #6f6663;
-	font-family: Montserrat, sans-serif;
-	font-size: 12px;
-	font-weight: 600;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+.sashian-hero__mark {
+	display: block;
+	width: min(100%, 480px);
+	height: auto;
+	margin: 0 auto 20px;
 }
 
 .sashian-hero__copy h1 {
