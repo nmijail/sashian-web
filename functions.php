@@ -116,6 +116,9 @@ function sashian_body_class( $classes ) {
 	if ( is_page( 'blog' ) ) {
 		$classes[] = 'sashian-blog';
 	}
+	if ( is_singular( 'post' ) ) {
+		$classes[] = 'sashian-note';
+	}
 	if ( 'muertos' === get_query_var( 'sashian_page' ) ) {
 		$classes[] = 'sashian-landing';
 	}
@@ -143,7 +146,7 @@ function sashian_enqueue_styles() {
 		);
 	}
 
-	if ( is_page( 'blog' ) ) {
+	if ( is_page( 'blog' ) || is_singular( 'post' ) ) {
 		wp_enqueue_style(
 			'sashian-blog',
 			sashian_theme_file_uri( 'assets/blog.css' ),
@@ -791,6 +794,28 @@ function sashian_blog_excerpt( $post, $words ) {
 	$text = preg_replace( '/\s*(\[&hellip;\]|…)\s*$/u', '', $text );
 
 	return wp_trim_words( $text, $words, '…' );
+}
+
+/**
+ * Mete la foto después del primer párrafo, como en la lectura editorial.
+ *
+ * @param string $content HTML ya filtrado.
+ * @param string $image   URL de la foto.
+ * @param string $alt     Texto alterno.
+ * @return string
+ */
+function sashian_note_insert_figure( $content, $image, $alt ) {
+	$figure  = '<figure class="sashian-note__photo">';
+	$figure .= '<img src="' . esc_url( $image ) . '" alt="' . esc_attr( $alt ) . '" width="928" height="1160">';
+	$figure .= '</figure>';
+
+	$pos = stripos( $content, '</p>' );
+	if ( false === $pos ) {
+		return $figure . $content;
+	}
+
+	$pos += 4;
+	return substr( $content, 0, $pos ) . $figure . substr( $content, $pos );
 }
 
 /**

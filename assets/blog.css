@@ -219,3 +219,173 @@ body.sashian-blog .mkdf-content {
 		font-size: 32px;
 	}
 }
+
+/**
+ * Lectura de una nota. Una columna, sin barra lateral.
+ */
+
+body.sashian-note .mkdf-content,
+body.sashian-note .mkdf-content-inner,
+body.sashian-note .mkdf-container,
+body.sashian-note .mkdf-container-inner,
+body.sashian-note .mkdf-full-width-inner {
+	background: #f8f5f0;
+}
+
+body.sashian-note .mkdf-title-holder,
+body.sashian-note .mkdf-title-wrapper {
+	display: none !important;
+}
+
+body.sashian-note .mkdf-container,
+body.sashian-note .mkdf-container-inner,
+body.sashian-note .mkdf-full-width-inner {
+	width: 100% !important;
+	max-width: none !important;
+	padding: 0 !important;
+}
+
+body.sashian-note .mkdf-content {
+	padding-top: 0 !important;
+}
+
+@media (max-width: 1024px) {
+	body.sashian-note .qlwapp,
+	body.sashian-note .qlwapp__container {
+		display: none !important;
+	}
+}
+
+.sashian-note {
+	box-sizing: border-box;
+	max-width: 680px;
+	margin: 0 auto;
+	padding: 28px 24px 80px;
+	color: #292724;
+	background: #f8f5f0;
+}
+
+.sashian-note__back {
+	color: #4a2c38;
+	font-family: Montserrat, sans-serif;
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.sashian-note__back::before {
+	content: "← ";
+}
+
+.sashian-note__meta {
+	margin: 28px 0 0;
+	color: #6f6663;
+	font-family: Montserrat, sans-serif;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+
+.sashian-note h1,
+.sashian-note__body h2,
+.sashian-note__close p {
+	margin: 0;
+	color: #292724;
+	font-family: "Playfair Display", Georgia, serif;
+	font-weight: 500;
+}
+
+.sashian-note h1 {
+	margin-top: 14px;
+	font-size: 34px;
+	line-height: 1.15;
+}
+
+.sashian-note__body {
+	margin-top: 22px;
+}
+
+.sashian-note__body p,
+.sashian-note__body li {
+	margin: 0 0 18px;
+	color: #292724;
+	font-family: Montserrat, sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.7;
+}
+
+.sashian-note__body > p:first-of-type {
+	color: #6f6663;
+	font-size: 18px;
+	line-height: 1.65;
+}
+
+.sashian-note__body h2 {
+	margin: 32px 0 12px;
+	font-size: 26px;
+	line-height: 1.25;
+}
+
+.sashian-note__body a {
+	color: #4a2c38;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.sashian-note__photo {
+	margin: 28px 0 36px;
+	background: #f8f5f0;
+}
+
+.sashian-note__photo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: contain;
+	object-position: center;
+	background: #f8f5f0;
+}
+
+.sashian-note__close {
+	margin-top: 48px;
+	padding-top: 28px;
+	border-top: 1px solid rgba(169, 154, 139, 0.55);
+}
+
+.sashian-note__close p {
+	font-size: 22px;
+	font-style: italic;
+	font-weight: 400;
+	line-height: 1.35;
+}
+
+.sashian-note__close a {
+	display: inline-block;
+	margin-top: 14px;
+	color: #4a2c38;
+	font-family: Montserrat, sans-serif;
+	font-size: 14px;
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.sashian-note__close a::after {
+	content: " →";
+}
+
+@media (min-width: 800px) {
+	.sashian-note {
+		padding-top: 56px;
+		padding-bottom: 96px;
+	}
+
+	.sashian-note h1 {
+		font-size: 42px;
+	}
+}
