@@ -256,7 +256,7 @@ body.sashian-note .mkdf-content {
 	}
 }
 
-.sashian-note {
+main.sashian-note {
 	box-sizing: border-box;
 	max-width: 680px;
 	margin: 0 auto;
@@ -380,7 +380,7 @@ body.sashian-note .mkdf-content {
 }
 
 @media (min-width: 800px) {
-	.sashian-note {
+	main.sashian-note {
 		padding-top: 56px;
 		padding-bottom: 96px;
 	}
