@@ -113,6 +113,9 @@ function sashian_body_class( $classes ) {
 	if ( is_front_page() ) {
 		$classes[] = 'sashian-home';
 	}
+	if ( is_page( 'blog' ) ) {
+		$classes[] = 'sashian-blog';
+	}
 	if ( 'muertos' === get_query_var( 'sashian_page' ) ) {
 		$classes[] = 'sashian-landing';
 	}
@@ -135,6 +138,15 @@ function sashian_enqueue_styles() {
 		wp_enqueue_style(
 			'sashian-home',
 			sashian_theme_file_uri( 'assets/home.css' ),
+			array( 'sashian-catalog' ),
+			wp_get_theme()->get( 'Version' )
+		);
+	}
+
+	if ( is_page( 'blog' ) ) {
+		wp_enqueue_style(
+			'sashian-blog',
+			sashian_theme_file_uri( 'assets/blog.css' ),
 			array( 'sashian-catalog' ),
 			wp_get_theme()->get( 'Version' )
 		);
@@ -346,6 +358,10 @@ function sashian_banner_title( $title ) {
 		return get_the_title();
 	}
 
+	if ( is_page( 'blog' ) ) {
+		return 'Ideas para elegir flores';
+	}
+
 	if ( function_exists( 'is_product_category' ) && is_product_category() ) {
 		$term = get_queried_object();
 		if ( $term instanceof WP_Term ) {
@@ -426,6 +442,10 @@ function sashian_document_title( $title ) {
 		return get_the_title() . ' | Flores a domicilio en Oaxaca';
 	}
 
+	if ( is_page( 'blog' ) && sashian_title_is_plain( $title, 'Blog' ) ) {
+		return 'Ideas para elegir flores | Florería Sashian';
+	}
+
 	if ( is_singular( 'post' ) && sashian_title_is_plain( $title, get_the_title() ) ) {
 		return get_the_title() . ' | Florería Sashian';
 	}
@@ -459,6 +479,10 @@ function sashian_document_description( $description ) {
 
 	if ( 'muertos' === get_query_var( 'sashian_page' ) ) {
 		return 'Coronas y ramos de cempasúchil para ofrenda en Oaxaca de Juárez y la zona metropolitana. El pedido se confirma por WhatsApp.';
+	}
+
+	if ( is_page( 'blog' ) && '' === trim( wp_strip_all_tags( (string) $description ) ) ) {
+		return 'Ideas para elegir flores, preparar una dedicatoria y enviar un ramo en Oaxaca.';
 	}
 
 	if ( function_exists( 'is_product_category' ) && is_product_category() ) {
@@ -687,6 +711,86 @@ function sashian_home_favorite_products() {
 	}
 
 	return $products;
+}
+
+/**
+ * Foto de una nota. Si el post no tiene imagen, usa un ramo del catálogo.
+ *
+ * @param WP_Post $post Nota.
+ * @return string
+ */
+function sashian_blog_image_url( $post ) {
+	$thumbnail = get_the_post_thumbnail_url( $post, 'large' );
+	if ( $thumbnail ) {
+		return $thumbnail;
+	}
+
+	$map = array(
+		'que-flores-regalar-en-un-cumpleanos'                        => 'arreglo-de-gerberas-color-y-vida',
+		'flores-amarillas-en-oaxaca-tendencia-y-donde-encontrarlas' => 'ramo-radiante-sol-y-ternura',
+		'rosas-rojas-en-oaxaca-significado-y-donde-comprarlas-hoy'  => 'ramo-pasion-profunda',
+	);
+	$product_slug = isset( $map[ $post->post_name ] ) ? $map[ $post->post_name ] : '';
+	if ( '' === $product_slug ) {
+		return '';
+	}
+
+	$products = get_posts(
+		array(
+			'name'           => $product_slug,
+			'post_type'      => 'product',
+			'post_status'    => 'publish',
+			'posts_per_page' => 1,
+		)
+	);
+	if ( ! $products ) {
+		return '';
+	}
+
+	$url = get_the_post_thumbnail_url( $products[0], 'large' );
+	return $url ? $url : '';
+}
+
+/**
+ * Etiqueta corta. Ignora «Sin categoría».
+ *
+ * @param WP_Post $post Nota.
+ * @return string
+ */
+function sashian_blog_label( $post ) {
+	$categories = get_the_category( $post->ID );
+	if ( is_array( $categories ) ) {
+		foreach ( $categories as $category ) {
+			if ( in_array( $category->slug, array( 'uncategorized', 'sin-categoria' ), true ) ) {
+				continue;
+			}
+			return $category->name;
+		}
+	}
+
+	$labels = array(
+		'que-flores-regalar-en-un-cumpleanos'                        => 'Cumpleaños',
+		'flores-amarillas-en-oaxaca-tendencia-y-donde-encontrarlas' => 'Flores amarillas',
+		'rosas-rojas-en-oaxaca-significado-y-donde-comprarlas-hoy'  => 'Rosas',
+	);
+
+	return isset( $labels[ $post->post_name ] ) ? $labels[ $post->post_name ] : '';
+}
+
+/**
+ * Extracto limpio, sin el recorte de WordPress.
+ *
+ * @param WP_Post $post  Nota.
+ * @param int     $words Palabras máximas.
+ * @return string
+ */
+function sashian_blog_excerpt( $post, $words ) {
+	$text = get_the_excerpt( $post );
+	$text = html_entity_decode( wp_strip_all_tags( $text ), ENT_QUOTES, 'UTF-8' );
+	$text = trim( preg_replace( '/\s+/', ' ', $text ) );
+	$text = preg_replace( '/\s*(\[&hellip;\]|…)\s*$/u', '', $text );
+
+	return wp_trim_words( $text, $words, '…' );
 }
 
 /**
